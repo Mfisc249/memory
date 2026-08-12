@@ -63,10 +63,11 @@ export function resultTemplate(state: GameState): string {
   const winningPlayer = winner(state.scores);
   const title = winningPlayer ? `${capitalize(winningPlayer)} player` : "Draw";
   return `<section class="result"><div class="confetti" aria-hidden="true">◆ ● ◆ ● ◆ ● ◆</div>
-    <p>${winningPlayer ? "The winner is" : "It’s a"}</p><h1 class="${winningPlayer ?? "draw"}">${title}</h1>
+    <p class="result__eyebrow">Game over</p><p>${winningPlayer ? "The winner is" : "It’s a"}</p><h1 class="${winningPlayer ?? "draw"}">${title}</h1>
     <span class="result__pawn ${winningPlayer ?? "draw"}" aria-hidden="true">♟</span>
     <p class="result__score">Blue ${state.scores.blue} : ${state.scores.orange} Orange</p>
-    <button class="exit-button" data-action="back-home">Back to start</button></section>`;
+    <div class="result__actions"><button class="primary-button" data-action="restart-game">New round</button>
+    <button class="exit-button" data-action="back-home">Back to start</button></div></section>`;
 }
 
 function capitalize(value: string): string {

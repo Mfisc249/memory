@@ -89,6 +89,7 @@ function handleClick(event: MouseEvent): void {
 function handleAction(action: string): void {
   if (action === "open-settings") openSettings();
   if (action === "start-game") startGame();
+  if (action === "restart-game") startGame();
   if (action === "exit-game" || action === "back-home") returnHome();
 }
 
